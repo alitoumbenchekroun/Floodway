@@ -1,0 +1,8 @@
+{
+  "rows": 64,
+  "columns": 64,
+  "cell_size_m": 5.0,
+  "block_spacing_cells": 16,
+  "road_width_cells": 2,
+  "drainage_capacity_m3_s": 0.003
+}

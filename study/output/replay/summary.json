@@ -1,0 +1,159 @@
+{
+  "info": {
+    "demo": false,
+    "replay": true,
+    "event": "30 October 2025 NYC / Bushwick flash flood (historical replay)",
+    "mirror": false,
+    "buildings": 0,
+    "streets_only": true,
+    "roads": 17439,
+    "road_source": "Overpass",
+    "places": [],
+    "center": [
+      40.7015,
+      -73.923
+    ],
+    "size": 5,
+    "infiltration": 0,
+    "rain": [
+      7.3,
+      3.6,
+      6.1,
+      3.0,
+      0.8,
+      0.1
+    ],
+    "temperature": null,
+    "condition": "Historical replay (archive rainfall)",
+    "valid": "2025-10-30T12:01",
+    "timezone": "America/New_York",
+    "source": "Open-Meteo Historical Weather API (ERA5 reanalysis) for 2025-10-30; OpenStreetMap features retrieved 2026-12-23T19:08+00:00; Cached public Copernicus GLO-30 DSM.",
+    "mass_balance_error_m3": 6.6356733441352844e-09,
+    "rainfall_volume_m3": 528147.1800000037,
+    "excluded_building_cells": 0,
+    "model_assumptions": [
+      "Forecast precipitation is treated as spatially uniform over the DEM.",
+      "Each forecast hour's total is applied as a constant hourly-average rate.",
+      "Mapped building footprints are excluded as blocked cells when available; OSM coverage is incomplete.",
+      "No drainage capacity or river/coastal boundary inflow is assumed.",
+      "Infiltration is a user-selected constant scenario, not a measured soil property.",
+      "The 2-D Manning-like solver is educational and not hydraulically validated."
+    ]
+  },
+  "grid_shape": [
+    169,
+    169
+  ],
+  "cell_size_m": 30,
+  "hours_local_hour_ending": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "depth_by_hour": [
+    {
+      "hour_ending_local": 12,
+      "rain_mm_this_hour": null,
+      "max_cm": 0.0,
+      "p99_cm": 0.0,
+      "p95_cm": 0.0,
+      "mean_cm": 0.0,
+      "cells_gt_5cm": 0,
+      "cells_gt_15cm": 0,
+      "cells_gt_30cm": 0,
+      "total_cells": 28561
+    },
+    {
+      "hour_ending_local": 13,
+      "rain_mm_this_hour": 7.3,
+      "max_cm": 40.9,
+      "p99_cm": 11.9,
+      "p95_cm": 4.7,
+      "mean_cm": 0.73,
+      "cells_gt_5cm": 1299,
+      "cells_gt_15cm": 131,
+      "cells_gt_30cm": 13,
+      "total_cells": 28561
+    },
+    {
+      "hour_ending_local": 14,
+      "rain_mm_this_hour": 3.6,
+      "max_cm": 74.3,
+      "p99_cm": 20.4,
+      "p95_cm": 7.8,
+      "mean_cm": 1.09,
+      "cells_gt_5cm": 1945,
+      "cells_gt_15cm": 549,
+      "cells_gt_30cm": 81,
+      "total_cells": 28561
+    },
+    {
+      "hour_ending_local": 15,
+      "rain_mm_this_hour": 6.1,
+      "max_cm": 108.4,
+      "p99_cm": 31.2,
+      "p95_cm": 12.4,
+      "mean_cm": 1.7,
+      "cells_gt_5cm": 2413,
+      "cells_gt_15cm": 1114,
+      "cells_gt_30cm": 315,
+      "total_cells": 28561
+    },
+    {
+      "hour_ending_local": 16,
+      "rain_mm_this_hour": 3.0,
+      "max_cm": 131.9,
+      "p99_cm": 37.2,
+      "p95_cm": 15.1,
+      "mean_cm": 2.0,
+      "cells_gt_5cm": 2567,
+      "cells_gt_15cm": 1415,
+      "cells_gt_30cm": 486,
+      "total_cells": 28561
+    },
+    {
+      "hour_ending_local": 17,
+      "rain_mm_this_hour": 0.8,
+      "max_cm": 143.0,
+      "p99_cm": 39.5,
+      "p95_cm": 16.1,
+      "mean_cm": 2.08,
+      "cells_gt_5cm": 2622,
+      "cells_gt_15cm": 1522,
+      "cells_gt_30cm": 549,
+      "total_cells": 28561
+    },
+    {
+      "hour_ending_local": 18,
+      "rain_mm_this_hour": 0.1,
+      "max_cm": 145.8,
+      "p99_cm": 40.3,
+      "p95_cm": 16.2,
+      "mean_cm": 2.09,
+      "cells_gt_5cm": 2642,
+      "cells_gt_15cm": 1546,
+      "cells_gt_30cm": 564,
+      "total_cells": 28561
+    }
+  ],
+  "floodnet_validation": {
+    "n_sensors": 8,
+    "observed_mean_cm": 33.5,
+    "observed_max_cm": 57.8,
+    "modeled_mean_cm": 28.34,
+    "modeled_max_cm": 78.0,
+    "pearson_r": 0.224,
+    "spearman_rho": 0.286,
+    "mae_cm": 26.33,
+    "bias_cm": -5.18,
+    "baseline_mae_zero_cm": 33.52,
+    "observed_ge_15cm": 7,
+    "modeled_ge_15cm": 5,
+    "both_ge_15cm": 4,
+    "within_1cell_max_obs_cm": null
+  }
+}

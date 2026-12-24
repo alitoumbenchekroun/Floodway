@@ -1,0 +1,387 @@
+{
+  "dataset": {
+    "rows": 40592,
+    "flooded_sensor_days": 3267,
+    "date_min": "2020-11-15",
+    "date_max": "2026-11-30",
+    "feature_sets": {
+      "portable": [
+        "rain_1h_mm",
+        "rain_2h_mm",
+        "rain_3h_mm",
+        "rain_6h_mm",
+        "rain_12h_mm",
+        "rain_24h_mm",
+        "rain_72h_mm",
+        "max_1h_6h_mm",
+        "max_1h_24h_mm",
+        "max_3h_6h_mm",
+        "max_3h_24h_mm",
+        "wet_hours_24h",
+        "day_rain_mm",
+        "day_max_1h_mm",
+        "day_max_3h_mm",
+        "prev_day_rain_mm",
+        "elevation_m",
+        "slope_deg",
+        "rel_elev_mean_m",
+        "above_local_min_m"
+      ],
+      "extended": [
+        "rain_1h_mm",
+        "rain_2h_mm",
+        "rain_3h_mm",
+        "rain_6h_mm",
+        "rain_12h_mm",
+        "rain_24h_mm",
+        "rain_72h_mm",
+        "max_1h_6h_mm",
+        "max_1h_24h_mm",
+        "max_3h_6h_mm",
+        "max_3h_24h_mm",
+        "wet_hours_24h",
+        "day_rain_mm",
+        "day_max_1h_mm",
+        "day_max_3h_mm",
+        "prev_day_rain_mm",
+        "elevation_m",
+        "slope_deg",
+        "rel_elev_mean_m",
+        "above_local_min_m",
+        "tidally_influenced",
+        "lowest_point_delta_in"
+      ]
+    },
+    "notes": [
+      "One row per FloodNet sensor and local day with >= 10 mm reanalysis rain, or a FloodNet event.",
+      "Positives: max_depth_inches from FloodNet event summaries (NYU/CUNY/NYC).",
+      "Negatives: rain days with no FloodNet event on that sensor, labelled not flooded.",
+      "Rain comes from Open-Meteo ERA5 archive on a 56-point NYC grid, nearest point per sensor.",
+      "Terrain comes from Copernicus GLO-30 DSM: elevation, slope, 240 m relative elevation, height above 510 m local minimum.",
+      "Portable features are available on any 30 m grid cell; extended adds sensor site metadata."
+    ]
+  },
+  "holdout_bushwick_2025_10_30": {
+    "portable": {
+      "n": 351,
+      "n_flooded": 126,
+      "n_dry": 225,
+      "occurrence": {
+        "roc_auc": 0.707,
+        "pr_auc": 0.615,
+        "f1_at_0.5": 0.17,
+        "precision_at_0.5": 0.8,
+        "recall_at_0.5": 0.095,
+        "confusion": [
+          222,
+          3,
+          114,
+          12
+        ],
+        "precision_top10pct": 0.829,
+        "recall_top10pct": 0.23,
+        "base_rate": 0.359
+      },
+      "depth_given_flooded": {
+        "n": 126,
+        "mae_in": 4.72,
+        "rmse_in": 6.57,
+        "r2": -0.252,
+        "r2_log1p": -0.265,
+        "mae_log1p_in": 0.656,
+        "spearman": 0.299,
+        "baseline_mae_train_median_in": 4.72,
+        "predicted_mean_in": 4.22,
+        "observed_mean_in": 7.51
+      },
+      "bushwick_box": {
+        "n": 17,
+        "n_flooded": 8,
+        "n_dry": 9,
+        "occurrence": {
+          "roc_auc": 0.875,
+          "pr_auc": 0.871,
+          "f1_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "recall_at_0.5": 0.0,
+          "confusion": [
+            9,
+            0,
+            8,
+            0
+          ],
+          "precision_top10pct": 1.0,
+          "recall_top10pct": 0.25,
+          "base_rate": 0.471
+        },
+        "depth_given_flooded": {
+          "n": 8,
+          "mae_in": 9.3,
+          "rmse_in": 11.08,
+          "r2": -2.261,
+          "r2_log1p": -2.295,
+          "mae_log1p_in": 0.995,
+          "spearman": -0.539,
+          "baseline_mae_train_median_in": 9.45,
+          "predicted_mean_in": 4.52,
+          "observed_mean_in": 13.2
+        }
+      },
+      "permutation_importance": {
+        "occurrence_pr_auc_drop": {
+          "rain_1h_mm": 0.1587,
+          "day_rain_mm": 0.0484,
+          "elevation_m": 0.0467,
+          "above_local_min_m": 0.0171,
+          "max_3h_6h_mm": 0.0115,
+          "max_1h_6h_mm": 0.0074,
+          "rel_elev_mean_m": 0.0058,
+          "rain_72h_mm": 0.0022,
+          "rain_3h_mm": 0.0014,
+          "slope_deg": 0.0012,
+          "rain_24h_mm": 0.0011,
+          "max_1h_24h_mm": 0.0011,
+          "wet_hours_24h": -0.001,
+          "max_3h_24h_mm": -0.001,
+          "rain_6h_mm": -0.0029,
+          "day_max_3h_mm": -0.0063,
+          "day_max_1h_mm": -0.0069,
+          "rain_2h_mm": -0.0074,
+          "prev_day_rain_mm": -0.0075,
+          "rain_12h_mm": -0.0152
+        },
+        "depth_log_mae_increase": {
+          "day_rain_mm": 0.0512,
+          "max_1h_24h_mm": 0.0036,
+          "rain_1h_mm": 0.003,
+          "rain_12h_mm": 0.0023,
+          "day_max_1h_mm": 0.0017,
+          "slope_deg": 0.001,
+          "prev_day_rain_mm": 0.0,
+          "rain_72h_mm": -0.0003,
+          "rain_6h_mm": -0.0025,
+          "max_1h_6h_mm": -0.0028,
+          "day_max_3h_mm": -0.0032,
+          "wet_hours_24h": -0.0032,
+          "above_local_min_m": -0.0033,
+          "rain_24h_mm": -0.0044,
+          "elevation_m": -0.0046,
+          "max_3h_24h_mm": -0.0048,
+          "max_3h_6h_mm": -0.0052,
+          "rel_elev_mean_m": -0.0061,
+          "rain_3h_mm": -0.0112,
+          "rain_2h_mm": -0.0115
+        }
+      }
+    },
+    "extended": {
+      "n": 351,
+      "n_flooded": 126,
+      "n_dry": 225,
+      "occurrence": {
+        "roc_auc": 0.727,
+        "pr_auc": 0.646,
+        "f1_at_0.5": 0.158,
+        "precision_at_0.5": 0.846,
+        "recall_at_0.5": 0.087,
+        "confusion": [
+          223,
+          2,
+          115,
+          11
+        ],
+        "precision_top10pct": 0.857,
+        "recall_top10pct": 0.238,
+        "base_rate": 0.359
+      },
+      "depth_given_flooded": {
+        "n": 126,
+        "mae_in": 4.8,
+        "rmse_in": 6.67,
+        "r2": -0.289,
+        "r2_log1p": -0.329,
+        "mae_log1p_in": 0.67,
+        "spearman": 0.221,
+        "baseline_mae_train_median_in": 4.72,
+        "predicted_mean_in": 4.21,
+        "observed_mean_in": 7.51
+      },
+      "bushwick_box": {
+        "n": 17,
+        "n_flooded": 8,
+        "n_dry": 9,
+        "occurrence": {
+          "roc_auc": 0.944,
+          "pr_auc": 0.95,
+          "f1_at_0.5": 0.0,
+          "precision_at_0.5": 0.0,
+          "recall_at_0.5": 0.0,
+          "confusion": [
+            9,
+            0,
+            8,
+            0
+          ],
+          "precision_top10pct": 1.0,
+          "recall_top10pct": 0.25,
+          "base_rate": 0.471
+        },
+        "depth_given_flooded": {
+          "n": 8,
+          "mae_in": 9.67,
+          "rmse_in": 11.42,
+          "r2": -2.466,
+          "r2_log1p": -2.801,
+          "mae_log1p_in": 1.061,
+          "spearman": -0.19,
+          "baseline_mae_train_median_in": 9.45,
+          "predicted_mean_in": 3.76,
+          "observed_mean_in": 13.2
+        }
+      }
+    }
+  },
+  "holdout_recent_2026H2": {
+    "portable": {
+      "n": 12904,
+      "n_flooded": 1132,
+      "n_dry": 11772,
+      "occurrence": {
+        "roc_auc": 0.932,
+        "pr_auc": 0.803,
+        "f1_at_0.5": 0.737,
+        "precision_at_0.5": 0.822,
+        "recall_at_0.5": 0.668,
+        "confusion": [
+          11608,
+          164,
+          376,
+          756
+        ],
+        "precision_top10pct": 0.654,
+        "recall_top10pct": 0.746,
+        "base_rate": 0.088
+      },
+      "depth_given_flooded": {
+        "n": 1132,
+        "mae_in": 3.72,
+        "rmse_in": 5.89,
+        "r2": -0.031,
+        "r2_log1p": -0.078,
+        "mae_log1p_in": 0.598,
+        "spearman": 0.208,
+        "baseline_mae_train_median_in": 3.66,
+        "predicted_mean_in": 3.96,
+        "observed_mean_in": 5.54
+      }
+    },
+    "extended": {
+      "n": 12904,
+      "n_flooded": 1132,
+      "n_dry": 11772,
+      "occurrence": {
+        "roc_auc": 0.923,
+        "pr_auc": 0.787,
+        "f1_at_0.5": 0.725,
+        "precision_at_0.5": 0.777,
+        "recall_at_0.5": 0.678,
+        "confusion": [
+          11552,
+          220,
+          364,
+          768
+        ],
+        "precision_top10pct": 0.632,
+        "recall_top10pct": 0.72,
+        "base_rate": 0.088
+      },
+      "depth_given_flooded": {
+        "n": 1132,
+        "mae_in": 3.8,
+        "rmse_in": 5.96,
+        "r2": -0.053,
+        "r2_log1p": -0.14,
+        "mae_log1p_in": 0.614,
+        "spearman": 0.19,
+        "baseline_mae_train_median_in": 3.66,
+        "predicted_mean_in": 4.0,
+        "observed_mean_in": 5.54
+      }
+    }
+  },
+  "spatial_holdout": {
+    "portable": {
+      "n": 7832,
+      "n_flooded": 607,
+      "n_dry": 7225,
+      "occurrence": {
+        "roc_auc": 0.976,
+        "pr_auc": 0.933,
+        "f1_at_0.5": 0.869,
+        "precision_at_0.5": 0.85,
+        "recall_at_0.5": 0.888,
+        "confusion": [
+          7130,
+          95,
+          68,
+          539
+        ],
+        "precision_top10pct": 0.718,
+        "recall_top10pct": 0.926,
+        "base_rate": 0.078
+      },
+      "depth_given_flooded": {
+        "n": 607,
+        "mae_in": 2.34,
+        "rmse_in": 3.47,
+        "r2": 0.164,
+        "r2_log1p": 0.055,
+        "mae_log1p_in": 0.461,
+        "spearman": 0.334,
+        "baseline_mae_train_median_in": 2.62,
+        "predicted_mean_in": 4.02,
+        "observed_mean_in": 4.2
+      },
+      "held_out_sensors": 99
+    },
+    "extended": {
+      "n": 7832,
+      "n_flooded": 607,
+      "n_dry": 7225,
+      "occurrence": {
+        "roc_auc": 0.981,
+        "pr_auc": 0.936,
+        "f1_at_0.5": 0.878,
+        "precision_at_0.5": 0.872,
+        "recall_at_0.5": 0.885,
+        "confusion": [
+          7146,
+          79,
+          70,
+          537
+        ],
+        "precision_top10pct": 0.714,
+        "recall_top10pct": 0.921,
+        "base_rate": 0.078
+      },
+      "depth_given_flooded": {
+        "n": 607,
+        "mae_in": 2.36,
+        "rmse_in": 3.39,
+        "r2": 0.201,
+        "r2_log1p": 0.089,
+        "mae_log1p_in": 0.462,
+        "spearman": 0.364,
+        "baseline_mae_train_median_in": 2.62,
+        "predicted_mean_in": 4.06,
+        "observed_mean_in": 4.2
+      },
+      "held_out_sensors": 99
+    }
+  },
+  "final": {
+    "trained_rows": 40592,
+    "trained_through": "2026-11-30",
+    "artifact": "study/output/ml/flood_depth_model.joblib"
+  }
+}

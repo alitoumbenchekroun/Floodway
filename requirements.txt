@@ -1,0 +1,14 @@
+numpy>=1.26
+scipy>=1.11
+rasterio>=1.4
+pyproj>=3.6
+shapely>=2.1
+requests>=2.31
+networkx>=3.2
+pillow>=10
+fastapi>=0.115
+pydantic>=2.8
+uvicorn>=0.30
+
+nicegui==3.19.0
+geonamescache==3.0.2

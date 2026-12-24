@@ -1,0 +1,201 @@
+{
+  "split": "30 Oct 2025 holdout: model trained on all labelled rows with date_local < 2025-10-30",
+  "all_oct30_sensors": {
+    "n": 351,
+    "n_flooded": 126,
+    "n_dry": 225,
+    "occurrence": {
+      "roc_auc": 0.707,
+      "pr_auc": 0.615,
+      "f1_at_0.5": 0.17,
+      "precision_at_0.5": 0.8,
+      "recall_at_0.5": 0.095,
+      "confusion": [
+        222,
+        3,
+        114,
+        12
+      ],
+      "precision_top10pct": 0.829,
+      "recall_top10pct": 0.23,
+      "base_rate": 0.359
+    },
+    "depth_given_flooded": {
+      "n": 126,
+      "mae_in": 4.72,
+      "rmse_in": 6.57,
+      "r2": -0.252,
+      "r2_log1p": -0.264,
+      "mae_log1p_in": 0.656,
+      "spearman": 0.3,
+      "baseline_mae_train_median_in": 4.72,
+      "predicted_mean_in": 4.22,
+      "observed_mean_in": 7.51
+    },
+    "mean_prob_flooded": 0.1324,
+    "mean_prob_dry": 0.0287
+  },
+  "bushwick_box": {
+    "n": 17,
+    "n_flooded": 8,
+    "n_dry": 9,
+    "occurrence": {
+      "roc_auc": 0.875,
+      "pr_auc": 0.871,
+      "f1_at_0.5": 0.0,
+      "precision_at_0.5": 0.0,
+      "recall_at_0.5": 0.0,
+      "confusion": [
+        9,
+        0,
+        8,
+        0
+      ],
+      "precision_top10pct": 1.0,
+      "recall_top10pct": 0.25,
+      "base_rate": 0.471
+    },
+    "depth_given_flooded": {
+      "n": 8,
+      "mae_in": 9.29,
+      "rmse_in": 11.08,
+      "r2": -2.26,
+      "r2_log1p": -2.293,
+      "mae_log1p_in": 0.994,
+      "spearman": -0.539,
+      "baseline_mae_train_median_in": 9.45,
+      "predicted_mean_in": 4.52,
+      "observed_mean_in": 13.2
+    },
+    "mean_prob_flooded": 0.018,
+    "mean_prob_dry": 0.0046
+  },
+  "oct30_flooded_sensors": {
+    "n": 126,
+    "mean_prob": 0.1324,
+    "mean_pred_depth_in": 4.22,
+    "mean_observed_depth_in": 7.51,
+    "mean_expected_depth_in": 0.59
+  },
+  "bushwick_box_sensors": [
+    {
+      "sensor_name": "BK - Walton St/Marcy Ave",
+      "flooded": 1,
+      "observed_depth_in": 12.56,
+      "prob_flood": 0.0397,
+      "pred_depth_in": 4.4
+    },
+    {
+      "sensor_name": "BK - Wallabout St/Throop Ave",
+      "flooded": 1,
+      "observed_depth_in": 18.11,
+      "prob_flood": 0.0342,
+      "pred_depth_in": 4.4
+    },
+    {
+      "sensor_name": "BK - Marcy Ave/Hopkins St",
+      "flooded": 1,
+      "observed_depth_in": 7.17,
+      "prob_flood": 0.0246,
+      "pred_depth_in": 3.51
+    },
+    {
+      "sensor_name": "BK - Knickerbocker Ave/ Hart St",
+      "flooded": 1,
+      "observed_depth_in": 22.76,
+      "prob_flood": 0.0186,
+      "pred_depth_in": 3.15
+    },
+    {
+      "sensor_name": "BK - Marcy Ave/Flushing Ave",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0103,
+      "pred_depth_in": 3.01
+    },
+    {
+      "sensor_name": "BK - Wallabout St/Harrison Ave",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0091,
+      "pred_depth_in": 3.1
+    },
+    {
+      "sensor_name": "BK - Halsey St/ Throop Ave",
+      "flooded": 1,
+      "observed_depth_in": 16.61,
+      "prob_flood": 0.0086,
+      "pred_depth_in": 2.86
+    },
+    {
+      "sensor_name": "BK - Marion St/Howard Ave",
+      "flooded": 1,
+      "observed_depth_in": 2.01,
+      "prob_flood": 0.008,
+      "pred_depth_in": 4.49
+    },
+    {
+      "sensor_name": "BK - Fulton St/ Malcom X Blvd",
+      "flooded": 1,
+      "observed_depth_in": 15.63,
+      "prob_flood": 0.006,
+      "pred_depth_in": 4.14
+    },
+    {
+      "sensor_name": "BK - Tompkins Ave/ Fulton St",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0044,
+      "pred_depth_in": 4.42
+    },
+    {
+      "sensor_name": "BK - Richardson St/N 11th St",
+      "flooded": 1,
+      "observed_depth_in": 10.71,
+      "prob_flood": 0.0041,
+      "pred_depth_in": 9.21
+    },
+    {
+      "sensor_name": "BK - Knickerbocker Ave/Palmetto St",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0036,
+      "pred_depth_in": 3.03
+    },
+    {
+      "sensor_name": "BK - Marcy Ave/Ellery St",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0035,
+      "pred_depth_in": 3.7
+    },
+    {
+      "sensor_name": "BK - Morgan Ave/Johnson Ave",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0028,
+      "pred_depth_in": 2.58
+    },
+    {
+      "sensor_name": "BK - Jefferson Ave/ Marcus Garvey Blvd",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0027,
+      "pred_depth_in": 3.43
+    },
+    {
+      "sensor_name": "BK - Howard Ave/ Macon St",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.0027,
+      "pred_depth_in": 3.73
+    },
+    {
+      "sensor_name": "BK - Hancock St/Marcy Ave",
+      "flooded": 0,
+      "observed_depth_in": 0.0,
+      "prob_flood": 0.002,
+      "pred_depth_in": 5.07
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "grid": {
+    "transform": [
+      30.0,
+      0.0,
+      588456.6968780357,
+      0.0,
+      -30.0,
+      4508709.409865876
+    ],
+    "crs": "EPSG:32618",
+    "cell_size_m": 30,
+    "bounds_wgs84": [
+      -73.95328755548968,
+      40.67833880532677,
+      -73.89254821283329,
+      40.724564732653555
+    ],
+    "source_crs": "EPSG:4326",
+    "source_cell_size_m": 26.90214783673145
+  },
+  "info": {
+    "demo": false,
+    "replay": true,
+    "event": "30 October 2025 NYC / Bushwick flash flood (historical replay)",
+    "mirror": false,
+    "buildings": 0,
+    "streets_only": true,
+    "roads": 17439,
+    "road_source": "Overpass",
+    "places": [],
+    "center": [
+      40.7015,
+      -73.923
+    ],
+    "size": 5,
+    "infiltration": 0,
+    "rain": [
+      7.3,
+      3.6,
+      6.1,
+      3.0,
+      0.8,
+      0.1
+    ],
+    "temperature": null,
+    "condition": "Historical replay (archive rainfall)",
+    "valid": "2025-10-30T12:01",
+    "timezone": "America/New_York",
+    "source": "Open-Meteo Historical Weather API (ERA5 reanalysis) for 2025-10-30; OpenStreetMap features retrieved 2026-12-23T19:08+00:00; Cached public Copernicus GLO-30 DSM.",
+    "mass_balance_error_m3": 6.6356733441352844e-09,
+    "rainfall_volume_m3": 528147.1800000037,
+    "excluded_building_cells": 0,
+    "model_assumptions": [
+      "Forecast precipitation is treated as spatially uniform over the DEM.",
+      "Each forecast hour's total is applied as a constant hourly-average rate.",
+      "Mapped building footprints are excluded as blocked cells when available; OSM coverage is incomplete.",
+      "No drainage capacity or river/coastal boundary inflow is assumed.",
+      "Infiltration is a user-selected constant scenario, not a measured soil property.",
+      "The 2-D Manning-like solver is educational and not hydraulically validated."
+    ]
+  },
+  "depth_hour_local": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ]
+}

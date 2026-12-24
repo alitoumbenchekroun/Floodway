@@ -1,0 +1,16 @@
+{
+  "n_sensors": 8,
+  "observed_mean_cm": 33.5,
+  "observed_max_cm": 57.8,
+  "modeled_mean_cm": 28.34,
+  "modeled_max_cm": 78.0,
+  "pearson_r": 0.224,
+  "spearman_rho": 0.286,
+  "mae_cm": 26.33,
+  "bias_cm": -5.18,
+  "baseline_mae_zero_cm": 33.52,
+  "observed_ge_15cm": 7,
+  "modeled_ge_15cm": 5,
+  "both_ge_15cm": 4,
+  "within_1cell_max_obs_cm": null
+}
