@@ -13,7 +13,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
-from nicegui import ui
+from nicegui import core, ui
 from pydantic import BaseModel, Field
 
 from historical_scenarios import load as load_historical
@@ -273,10 +273,15 @@ def homepage():
     Planner(Area, analyze, lookup, ready, cancel)
 
 
+# Start with HTTP long-polling so proxies that block WebSockets still work;
+# Socket.IO upgrades to a WebSocket when the host supports it.
+core.app.config.socket_io_js_transports = ["polling", "websocket"]
+
 ui.run_with(
     app,
     title="Floodway · Route planner",
     favicon="/assets/mark.svg",
+    reconnect_timeout=15,
     show_welcome_message=False,
     gzip_middleware_factory=None,
 )

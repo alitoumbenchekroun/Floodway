@@ -223,7 +223,7 @@ class Planner:
                     "Pick A and B to analyze automatically. Online services receive the study area."
                 ).classes("note")
                 self.retry = action(
-                    "Retry with maps.mail.ru", "sync", self.retry_alternate, "bordered"
+                    "Retry with alternate server", "sync", self.retry_alternate, "bordered"
                 )
                 self.retry.set_visibility(False)
                 self.here = action(
@@ -924,7 +924,7 @@ class Planner:
             if (
                 self.source == "live"
                 and not self.mirror
-                and self.area.info.get("road_source") == "maps.mail.ru"
+                and self.area.info.get("road_source") not in (None, "", "Overpass")
             ):
                 # Remember the service that answered so later analyses skip the failing primary.
                 self.mirror = True
@@ -1742,7 +1742,7 @@ class Planner:
             source = ui.select(
                 {
                     0: "Default Overpass",
-                    1: "Alternate · maps.mail.ru",
+                    1: "Alternate · Overpass mirrors",
                     2: "Default, then alternate on error",
                 },
                 value=1 if self.mirror else 2 if self.fallback else 0,

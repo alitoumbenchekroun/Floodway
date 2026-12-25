@@ -16,6 +16,11 @@ from urban_flood_twin.environment.data_cache import CacheEntry, DataCache
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 DEFAULT_OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+FALLBACK_OVERPASS_URLS = (
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+)
 MAX_OVERPASS_ELEMENTS = 150_000
 MAX_CITY_BBOX_AREA_KM2 = 1_000.0
 _nominatim_lock = threading.Lock()
@@ -499,52 +504,71 @@ def neighborhood_features(
     cached = store.read_json(key)
     if cached is not None and _is_fresh(cached, timedelta(days=1)):
         return cached.value
-    endpoint = (
-        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
-        if mirror
-        else os.environ.get("OVERPASS_URL", DEFAULT_OVERPASS_URL)
-    )
+    if mirror:
+        configured = os.environ.get("OVERPASS_FALLBACK_URLS", "")
+        endpoints = (
+            [url.strip() for url in configured.split(",") if url.strip()]
+            if configured
+            else list(FALLBACK_OVERPASS_URLS)
+        )
+    else:
+        endpoints = [os.environ.get("OVERPASS_URL", DEFAULT_OVERPASS_URL)]
     streets = f'[out:json][timeout:10];way["highway"]({bbox});out geom qt;'
     detailed = (
         f'[out:json][timeout:12];(way["highway"]({bbox});'
         f'way["building"]({bbox}););out body;>;out skel qt;'
     )
 
-    def request(query):
-        return requests.get(
-            endpoint,
-            params={"data": query},
-            headers={"User-Agent": _user_agent()},
-            timeout=(4, 13),
-        )
+    payload = None
+    reduced = streets_only
+    provider = "Overpass"
+    last_error: Exception | None = None
+    for endpoint in endpoints:
+        def request(query):
+            return requests.get(
+                endpoint,
+                params={"data": query},
+                headers={"User-Agent": _user_agent()},
+                timeout=(4, 20),
+            )
 
-    try:
-        reduced = streets_only
-        if not streets_only:
-            try:
-                response = request(detailed)
-                reduced = response.status_code in (502, 503, 504)
-            except requests.ReadTimeout:
-                reduced = True
-        if reduced:
-            response = request(streets)
-        response.raise_for_status()
-        payload = response.json()
-    except (requests.RequestException, ValueError) as error:
+        try:
+            reduced = streets_only
+            if not streets_only:
+                try:
+                    response = request(detailed)
+                    reduced = response.status_code in (502, 503, 504)
+                except requests.ReadTimeout:
+                    reduced = True
+            if reduced:
+                response = request(streets)
+            response.raise_for_status()
+            candidate = response.json()
+            if (
+                not isinstance(candidate, dict)
+                or candidate.get("remark")
+                or not isinstance(candidate.get("elements"), list)
+            ):
+                raise ValueError("incomplete road payload")
+            if len(candidate["elements"]) > MAX_OVERPASS_ELEMENTS:
+                raise ValueError("too many map features")
+        except (requests.RequestException, ValueError) as error:
+            last_error = error
+            continue
+        payload = candidate
+        provider = (
+            "Overpass"
+            if not mirror
+            else "maps.mail.ru"
+            if "maps.mail.ru" in endpoint
+            else endpoint.split("/")[2]
+        )
+        break
+    if payload is None:
         raise CityDataError(
             "OpenStreetMap roads could not load. Retry or choose a smaller area."
-        ) from error
-    if (
-        not isinstance(payload, dict)
-        or payload.get("remark")
-        or not isinstance(payload.get("elements"), list)
-    ):
-        raise CityDataError(
-            "The road service returned incomplete data. Try a smaller area."
-        )
+        ) from last_error
     elements = payload["elements"]
-    if len(elements) > MAX_OVERPASS_ELEMENTS:
-        raise CityDataError("Too many map features. Reduce the area and retry.")
     if reduced:
         nodes = {}
         for way in elements:
@@ -559,7 +583,7 @@ def neighborhood_features(
         elements.extend(nodes.values())
     layers = _elements_to_geojson(elements)
     layers["reduced"] = reduced
-    layers["provider"] = "maps.mail.ru" if mirror else "Overpass"
+    layers["provider"] = provider
     if not layers["roads"]["features"]:
         raise CityDataError("No mapped roads here. Choose another location.")
     layers["retrieved"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
